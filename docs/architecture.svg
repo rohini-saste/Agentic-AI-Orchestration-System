@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Inter, Segoe UI, sans-serif">
+  <rect width="960" height="560" fill="#0b0f14" rx="12"/>
+  <text x="480" y="34" text-anchor="middle" fill="#f3f4f6" font-size="18" font-weight="700">FactoryMind — Agentic AI Smart Factory Architecture</text>
+
+  <!-- Layer 1: Simulator & Digital Twin -->
+  <rect x="24" y="54" width="912" height="76" rx="8" fill="#121821" stroke="#1f2937"/>
+  <text x="40" y="74" fill="#9ca3af" font-size="11" font-weight="700">SIMULATION &amp; OMNIVERSE DIGITAL TWIN LAYER</text>
+  <rect x="40" y="84" width="200" height="34" rx="6" fill="#16202e" stroke="#38bdf8"/>
+  <text x="140" y="105" text-anchor="middle" fill="#e5e7eb" font-size="12">Factory Simulator (1 Hz)</text>
+  <rect x="260" y="84" width="210" height="34" rx="6" fill="#16202e" stroke="#76b900"/>
+  <text x="365" y="105" text-anchor="middle" fill="#e5e7eb" font-size="12">OpenUSD (factory.usda)</text>
+  <rect x="490" y="84" width="210" height="34" rx="6" fill="#16202e" stroke="#76b900"/>
+  <text x="595" y="105" text-anchor="middle" fill="#e5e7eb" font-size="12">Omniverse / Isaac Sim Sync</text>
+  <rect x="720" y="84" width="200" height="34" rx="6" fill="#16202e" stroke="#06b6d4"/>
+  <text x="820" y="105" text-anchor="middle" fill="#e5e7eb" font-size="12">Three.js 3D Dashboard</text>
+
+  <!-- Layer 2: Async Message Bus -->
+  <rect x="24" y="146" width="912" height="52" rx="8" fill="#132214" stroke="#76b900"/>
+  <text x="480" y="177" text-anchor="middle" fill="#a3e635" font-size="13" font-weight="700">Async Topic-Based Message Bus (AbstractMessageBus — InProcessAsyncBus / NATS / Kafka)</text>
+
+  <!-- Layer 3: 4 Autonomous Agents -->
+  <rect x="24" y="214" width="912" height="96" rx="8" fill="#121821" stroke="#1f2937"/>
+  <text x="40" y="234" fill="#9ca3af" font-size="11" font-weight="700">AUTONOMOUS MULTI-AGENT LAYER</text>
+  <rect x="40" y="244" width="205" height="52" rx="6" fill="#0e141c" stroke="#38bdf8" stroke-width="2"/>
+  <text x="142" y="266" text-anchor="middle" fill="#f3f4f6" font-size="12" font-weight="700">MonitoringAgent</text>
+  <text x="142" y="284" text-anchor="middle" fill="#9ca3af" font-size="10">Z-Score + Thresholds</text>
+
+  <rect x="265" y="244" width="205" height="52" rx="6" fill="#0e141c" stroke="#a855f7" stroke-width="2"/>
+  <text x="367" y="266" text-anchor="middle" fill="#f3f4f6" font-size="12" font-weight="700">PredictiveAgent</text>
+  <text x="367" y="284" text-anchor="middle" fill="#9ca3af" font-size="10">RUL Regression + RAG</text>
+
+  <rect x="490" y="244" width="205" height="52" rx="6" fill="#0e141c" stroke="#76b900" stroke-width="2"/>
+  <text x="592" y="266" text-anchor="middle" fill="#f3f4f6" font-size="12" font-weight="700">DecisionAgent</text>
+  <text x="592" y="284" text-anchor="middle" fill="#9ca3af" font-size="10">Nemotron + RulesEngine</text>
+
+  <rect x="715" y="244" width="205" height="52" rx="6" fill="#0e141c" stroke="#f59e0b" stroke-width="2"/>
+  <text x="817" y="266" text-anchor="middle" fill="#f3f4f6" font-size="12" font-weight="700">OrchestrationAgent</text>
+  <text x="817" y="284" text-anchor="middle" fill="#9ca3af" font-size="10">State Machine + HITL Gate</text>
+
+  <!-- Layer 4: Shared Services & Dual-Mode AI -->
+  <rect x="24" y="326" width="912" height="104" rx="8" fill="#121821" stroke="#1f2937"/>
+  <text x="40" y="346" fill="#9ca3af" font-size="11" font-weight="700">SHARED SERVICES &amp; DUAL-MODE NVIDIA AI LAYER</text>
+  <rect x="40" y="358" width="165" height="56" rx="6" fill="#16202e" stroke="#334155"/>
+  <text x="122" y="382" text-anchor="middle" fill="#e5e7eb" font-size="11" font-weight="700">IncidentMemory</text>
+  <text x="122" y="399" text-anchor="middle" fill="#9ca3af" font-size="10">Short-term + SQLite</text>
+
+  <rect x="220" y="358" width="165" height="56" rx="6" fill="#16202e" stroke="#334155"/>
+  <text x="302" y="382" text-anchor="middle" fill="#e5e7eb" font-size="11" font-weight="700">KnowledgeBaseRAG</text>
+  <text x="302" y="399" text-anchor="middle" fill="#9ca3af" font-size="10">9 Docs / Cosine Index</text>
+
+  <rect x="400" y="358" width="165" height="56" rx="6" fill="#16202e" stroke="#334155"/>
+  <text x="482" y="382" text-anchor="middle" fill="#e5e7eb" font-size="11" font-weight="700">ToolRegistry &amp; Rules</text>
+  <text x="482" y="399" text-anchor="middle" fill="#9ca3af" font-size="10">8 Tools + YAML Policy</text>
+
+  <rect x="580" y="358" width="340" height="56" rx="6" fill="#132214" stroke="#76b900"/>
+  <text x="750" y="382" text-anchor="middle" fill="#a3e635" font-size="11" font-weight="700">DualModeLLMClient (llm_client.py)</text>
+  <text x="750" y="399" text-anchor="middle" fill="#cbd5e1" font-size="10">NVIDIA NIM (Nemotron + Embeddings) ↔ Offline Fallback</text>
+
+  <!-- Layer 5: Enterprise & Human Approver -->
+  <rect x="24" y="446" width="912" height="90" rx="8" fill="#121821" stroke="#1f2937"/>
+  <text x="40" y="466" fill="#9ca3af" font-size="11" font-weight="700">CONNECTED ENTERPRISE SYSTEMS &amp; HUMAN-IN-THE-LOOP</text>
+  <rect x="40" y="478" width="275" height="44" rx="6" fill="#16202e" stroke="#334155"/>
+  <text x="177" y="505" text-anchor="middle" fill="#e5e7eb" font-size="12">Mock MES (Line Speed / Stop Line)</text>
+  <rect x="335" y="478" width="275" height="44" rx="6" fill="#16202e" stroke="#334155"/>
+  <text x="472" y="505" text-anchor="middle" fill="#e5e7eb" font-size="12">Mock CMMS (Work Orders / FM-BOT-01)</text>
+  <rect x="630" y="478" width="290" height="44" rx="6" fill="#2b1215" stroke="#ef4444"/>
+  <text x="775" y="505" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="700">Human Supervisor (Approve / Reject / Modify)</text>
+</svg>

@@ -1,0 +1,124 @@
+# FactoryMind Declarative Business Rules & Safety Guardrails
+# LLM proposes corrective actions; this rules engine validates and constrains them.
+
+guardrails:
+  always_require_approval_actions:
+    - stop_line
+  critical_requires_approval: true
+  max_auto_approve_cost_usd: 500.0
+  max_auto_approve_downtime_minutes: 10.0
+  min_line_speed_percent: 30
+  max_line_speed_percent: 100
+  default_reduced_speed_percent: 60
+
+rules:
+  - id: RULE_CRIT_IMMINENT_FAILURE
+    name: Critical Severity with Imminent RUL (< 2h)
+    priority: 100
+    conditions:
+      severity: CRITICAL
+      max_rul_hours: 2.0
+    required_action: stop_line
+    secondary_actions:
+      - create_work_order
+      - dispatch_robot
+      - notify_technician
+    requires_human_approval: true
+    risk_level: HIGH
+    rationale_template: "Critical severity with RUL {rul_hours:.1f}h (< 2.0h threshold) mandates immediate line stop to prevent catastrophic equipment damage."
+
+  - id: RULE_CRIT_CONVEYOR_JAM
+    name: Critical Conveyor Jam Containment
+    priority: 95
+    conditions:
+      severity: CRITICAL
+      failure_mode: conveyor_jam
+    required_action: stop_line
+    secondary_actions:
+      - dispatch_robot
+      - notify_technician
+    requires_human_approval: true
+    risk_level: HIGH
+    rationale_template: "Conveyor jam detected at critical severity; line stop and robotic clearance dispatch required."
+
+  - id: RULE_CRIT_OVERLOAD_OR_HEAT
+    name: Critical Thermal or Electrical Overload
+    priority: 90
+    conditions:
+      severity: CRITICAL
+      failure_modes:
+        - overheating
+        - motor_overload
+        - hydraulic_pressure_drop
+    required_action: stop_line
+    secondary_actions:
+      - create_work_order
+      - notify_technician
+    requires_human_approval: true
+    risk_level: HIGH
+    rationale_template: "Critical {failure_mode} risks motor/actuator burnout or safety hazard; line stop recommended for operator approval."
+
+  - id: RULE_CRIT_GENERAL
+    name: Critical Severity Standard Containment
+    priority: 80
+    conditions:
+      severity: CRITICAL
+    required_action: reduce_line_speed
+    secondary_actions:
+      - create_work_order
+      - dispatch_robot
+      - notify_technician
+    requires_human_approval: true
+    risk_level: HIGH
+    rationale_template: "Critical anomaly detected; reduce line speed to 60% and dispatch inspection robot pending approval."
+
+  - id: RULE_WARN_LOW_RUL
+    name: Warning with Degraded RUL (< 6h)
+    priority: 60
+    conditions:
+      severity: WARNING
+      max_rul_hours: 6.0
+    required_action: reduce_line_speed
+    secondary_actions:
+      - create_work_order
+      - notify_technician
+    requires_human_approval: false
+    risk_level: MEDIUM
+    rationale_template: "Warning severity with RUL {rul_hours:.1f}h; throttling line speed to 60% and scheduling preventive maintenance."
+
+  - id: RULE_WARN_DEFECT_SPIKE
+    name: Quality Vision Defect Spike
+    priority: 55
+    conditions:
+      severity: WARNING
+      failure_mode: vision_defect_spike
+    required_action: reduce_line_speed
+    secondary_actions:
+      - notify_technician
+      - create_work_order
+    requires_human_approval: false
+    risk_level: MEDIUM
+    rationale_template: "Defect rate spike above threshold; reducing line speed to stabilize tolerances and alerting QA technician."
+
+  - id: RULE_WARN_STANDARD
+    name: Standard Warning Maintenance Scheduling
+    priority: 40
+    conditions:
+      severity: WARNING
+    required_action: create_work_order
+    secondary_actions:
+      - notify_technician
+    requires_human_approval: false
+    risk_level: LOW
+    rationale_template: "Warning anomaly detected; CMMS work order created and technician notified for next maintenance window."
+
+  - id: RULE_INFO_MONITOR
+    name: Informational Observation
+    priority: 10
+    conditions:
+      severity: INFO
+    required_action: notify_technician
+    secondary_actions: []
+    requires_human_approval: false
+    risk_level: LOW
+    rationale_template: "Informational drift observed; logged and technician notified for routine inspection."

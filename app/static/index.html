@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FactoryMind — Agentic AI Smart Factory Digital Twin</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">FM</div>
+      <div>
+        <h1>FactoryMind <span class="subtitle">Agentic AI Digital Twin</span></h1>
+      </div>
+    </div>
+
+    <div class="header-badges">
+      <span id="llm-mode-badge" class="badge badge-offline">MODE: OFFLINE</span>
+      <span id="health-badge" class="badge badge-healthy">SYSTEM: HEALTHY</span>
+      <span id="ws-badge" class="badge badge-ws">WS: CONNECTING</span>
+    </div>
+
+    <div class="header-actions">
+      <button id="btn-demo" class="btn btn-primary" title="Run scripted end-to-end bearing wear scenario">
+        ▶ Run Demo Scenario
+      </button>
+      <button id="btn-random" class="btn btn-secondary">
+        Random Incidents: OFF
+      </button>
+      <button id="btn-reset" class="btn btn-ghost">Reset Factory</button>
+      <button id="btn-export-audit" class="btn btn-ghost">Export Audit JSON</button>
+    </div>
+  </header>
+
+  <div id="quick-guide" class="quick-guide">
+    <div class="qg-steps">
+      <span class="qg-pill"><b>1</b> Click <b>▶ Run Demo Scenario</b> (or click any 3D machine)</span>
+      <span class="qg-arrow">→</span>
+      <span class="qg-pill"><b>2</b> Watch the 4 AI Agents diagnose &amp; recall memory</span>
+      <span class="qg-arrow">→</span>
+      <span class="qg-pill"><b>3</b> <b>Approve / Modify / Reject</b> at the Safety Gate</span>
+    </div>
+    <button id="qg-close" class="btn-icon" title="Dismiss guide">✕</button>
+  </div>
+
+  <main class="dashboard-grid">
+    <!-- Left Hero: 3D Digital Twin -->
+    <section class="panel twin-panel">
+      <div class="panel-header">
+        <h2>Omniverse-Style 3D Digital Twin <span class="muted">(OpenUSD: digital_twin/factory.usda)</span></h2>
+        <div class="twin-legend">
+          <span class="dot dot-healthy"></span>Healthy
+          <span class="dot dot-warning"></span>Warning
+          <span class="dot dot-critical"></span>Critical
+          <span class="dot dot-stopped"></span>Stopped
+          <button id="btn-reset-cam" class="btn btn-ghost" style="padding:2px 8px;font-size:11px;">⟲ Reset View</button>
+        </div>
+      </div>
+      <div id="twin-container" class="twin-canvas-wrap">
+        <div id="twin-labels" class="twin-labels"></div>
+        <div id="machine-side-panel" class="machine-side-panel hidden">
+          <div class="side-header">
+            <h3 id="sp-title">CNC_01</h3>
+            <button id="sp-close" class="btn-icon">✕</button>
+          </div>
+          <div id="sp-body" class="side-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Agents, Message Flow, Live Feed -->
+    <section class="right-column">
+      <!-- Agent Status Cards -->
+      <div class="panel agents-panel">
+        <div class="panel-header">
+          <h2>Autonomous Agents</h2>
+          <span class="muted" id="tick-counter">Tick: 0</span>
+        </div>
+        <div id="agent-cards" class="agent-cards"></div>
+      </div>
+
+      <!-- Message-Flow Visualizer -->
+      <div class="panel flow-panel">
+        <div class="panel-header">
+          <h2>Async Message Bus Flow</h2>
+          <span class="muted" id="last-bus-topic">Waiting for events...</span>
+        </div>
+        <svg id="bus-flow-svg" viewBox="0 0 560 92" class="bus-flow-svg">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+            </marker>
+          </defs>
+          <line id="edge-mon-pred" x1="115" y1="46" x2="155" y2="46" class="flow-edge" marker-end="url(#arrow)" />
+          <line id="edge-pred-dec" x1="255" y1="46" x2="295" y2="46" class="flow-edge" marker-end="url(#arrow)" />
+          <line id="edge-dec-orch" x1="395" y1="46" x2="435" y2="46" class="flow-edge" marker-end="url(#arrow)" />
+
+          <g id="node-MonitoringAgent" class="flow-node">
+            <rect x="15" y="22" width="100" height="48" rx="8" />
+            <text x="65" y="43" text-anchor="middle">Monitoring</text>
+            <text x="65" y="58" text-anchor="middle" class="node-sub">Z-Score + Rules</text>
+          </g>
+          <g id="node-PredictiveAgent" class="flow-node">
+            <rect x="155" y="22" width="100" height="48" rx="8" />
+            <text x="205" y="43" text-anchor="middle">Predictive</text>
+            <text x="205" y="58" text-anchor="middle" class="node-sub">RUL + RAG</text>
+          </g>
+          <g id="node-DecisionAgent" class="flow-node">
+            <rect x="295" y="22" width="100" height="48" rx="8" />
+            <text x="345" y="43" text-anchor="middle">Decision</text>
+            <text x="345" y="58" text-anchor="middle" class="node-sub">Nemotron + Rules</text>
+          </g>
+          <g id="node-OrchestrationAgent" class="flow-node">
+            <rect x="435" y="22" width="110" height="48" rx="8" />
+            <text x="490" y="43" text-anchor="middle">Orchestrator</text>
+            <text x="490" y="58" text-anchor="middle" class="node-sub">HITL + MES/CMMS</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Live Agent Activity Feed -->
+      <div class="panel feed-panel">
+        <div class="panel-header">
+          <h2>Live Agent Reasoning & Tool Feed</h2>
+        </div>
+        <div id="agent-feed" class="agent-feed"></div>
+      </div>
+    </section>
+
+    <!-- Bottom Row: Telemetry Chart, Fault Injection, Workflow & Incidents -->
+    <section class="bottom-grid">
+      <div class="panel chart-panel">
+        <div class="panel-header">
+          <h2>Real-Time Telemetry: <span id="selected-machine-label">CNC_01</span></h2>
+          <select id="machine-select" class="select-input"></select>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="telemetry-chart"></canvas>
+        </div>
+      </div>
+
+      <div class="panel fault-panel">
+        <div class="panel-header">
+          <h2>Fault Injection & Control</h2>
+        </div>
+        <div class="fault-form">
+          <label>Target Machine
+            <select id="fault-machine" class="select-input"></select>
+          </label>
+          <label>Fault Scenario
+            <select id="fault-type" class="select-input">
+              <option value="bearing_wear">Bearing Wear (Vibration + Temp)</option>
+              <option value="overheating">Overheating (Thermal Runaway)</option>
+              <option value="motor_overload">Motor Overload (Current Spike)</option>
+              <option value="hydraulic_pressure_drop">Hydraulic Pressure Drop</option>
+              <option value="vision_defect_spike">Vision Defect Spike</option>
+              <option value="conveyor_jam">Conveyor Jam (RPM + Tput Drop)</option>
+            </select>
+          </label>
+          <button id="btn-inject-fault" class="btn btn-danger">⚡ Inject Fault</button>
+        </div>
+
+        <div class="workflow-box">
+          <h3>Active Incident Workflow Timeline</h3>
+          <div id="workflow-timeline" class="workflow-timeline">
+            <span class="muted">No active incident yet. Inject a fault or run the demo scenario.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel history-panel">
+        <div class="panel-header">
+          <h2>Incident History & Audit Log</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="incident-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Machine</th>
+                <th>Severity</th>
+                <th>Failure Mode</th>
+                <th>Action</th>
+                <th>State</th>
+              </tr>
+            </thead>
+            <tbody id="incident-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Human-in-the-Loop Approval Modal -->
+  <div id="approval-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="badge badge-critical">HUMAN APPROVAL REQUIRED</span>
+        <h2 id="ap-title">Incident Approval Gate</h2>
+      </div>
+      <div id="ap-body" class="modal-body"></div>
+      <div class="modal-modify-row">
+        <label>Optional Action Override:
+          <select id="ap-modify-select" class="select-input">
+            <option value="reduce_line_speed">reduce_line_speed (60%)</option>
+            <option value="create_work_order">create_work_order</option>
+            <option value="dispatch_robot">dispatch_robot (FM-BOT-01)</option>
+            <option value="stop_line">stop_line</option>
+          </select>
+        </label>
+        <input id="ap-notes" type="text" class="text-input" placeholder="Supervisor notes (optional)..." />
+      </div>
+      <div class="modal-actions">
+        <button id="ap-btn-approve" class="btn btn-primary">✓ Approve Recommended</button>
+        <button id="ap-btn-modify" class="btn btn-secondary">✎ Modify & Execute</button>
+        <button id="ap-btn-reject" class="btn btn-danger">✕ Reject</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
