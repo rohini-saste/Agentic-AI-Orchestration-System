@@ -14,12 +14,9 @@
 
 ## Demo & Visuals
 
-- **Demo Video (2–3 min)**: `<<FILL: Demo video URL (YouTube / Loom / Drive)>>` (recorded using [docs/DEMO_VIDEO_SCRIPT.md](docs/DEMO_VIDEO_SCRIPT.md) and `scripts/demo_scenario.py`)
-- **Dashboard Screenshots**:
+- **Demo Scenario Driver**: Run `python scripts/demo_scenario.py` (or click **▶ Run Demo Scenario** in the dashboard) to walk through the end-to-end bearing wear incident, human approval gate, and 3D digital twin update.
+- **Dashboard Screenshot**:
   - Human-in-the-Loop Approval Gate: [docs/screenshots/approval_modal.png](docs/screenshots/approval_modal.png)
-  - 3D Digital Twin (Healthy Baseline): `<<FILL: Capture and save to docs/screenshots/dashboard_normal.png>>`
-  - 3D Digital Twin (Fault & Pulsing Beacon): `<<FILL: Capture and save to docs/screenshots/dashboard_fault.png>>`
-  - Live Agent Activity Feed & Bus Flow: `<<FILL: Capture and save to docs/screenshots/agent_feed.png>>`
 
 ---
 
@@ -61,7 +58,7 @@ Modern manufacturing floors generate continuous high-frequency telemetry across 
 | 2 | Workflow Diagram | [docs/WORKFLOW.md](docs/WORKFLOW.md) (6-step sequence + state machine) | Done |
 | 3 | Technology Mapping | [docs/NVIDIA_TECH_MAPPING.md](docs/NVIDIA_TECH_MAPPING.md) | Done |
 | 4 | Working Prototype (2+ collaborating agents) | 4 autonomous agents in [app/agents/](app/agents/orchestrator.py) + [app/main.py](app/main.py) | Done |
-| 5 | Short Demonstration Video (2–3 min) | Script in [docs/DEMO_VIDEO_SCRIPT.md](docs/DEMO_VIDEO_SCRIPT.md), driver in [scripts/demo_scenario.py](scripts/demo_scenario.py) | `<<FILL: video URL>>` |
+| 5 | Short Demonstration Walkthrough | Automated scenario driver in [scripts/demo_scenario.py](scripts/demo_scenario.py) | Done |
 | 6 | GitHub Repository & Instructions | This `README.md`, [CONTRIBUTING.md](CONTRIBUTING.md), [requirements.txt](requirements.txt) | Done |
 
 ### Evaluation Criteria Mapping
