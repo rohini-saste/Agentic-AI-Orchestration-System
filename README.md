@@ -87,8 +87,8 @@ Modern manufacturing floors generate continuous high-frequency telemetry across 
 ### Installation & Run
 ```bash
 # 1. Clone the repository
-git clone <<FILL: GitHub repository URL>>
-cd factorymind
+git clone https://github.com/rohini-saste/Agentic-AI-Orchestration-System.git
+cd Agentic-AI-Orchestration-System
 
 # 2. Create and activate a virtual environment
 python -m venv .venv
@@ -433,7 +433,7 @@ python scripts/evaluate_agents.py
 
 ## Author, License, and Acknowledgements
 
-- **Author**: `<<FILL: Full Name>>` (`<<FILL: Email>>` • `<<FILL: GitHub / LinkedIn URL>>`)
+- **Author**: Rohini Saste (`rohinisaste5027@gmail.com` • [GitHub](https://github.com/rohini-saste))
 - **Submission**: Internship Technical Challenge — *24 Media Films* (Agentic AI Orchestration System using NVIDIA Infrastructure & Omniverse)
 - **License**: [MIT License](LICENSE)
 - **Acknowledgements**: [NVIDIA build.nvidia.com](https://build.nvidia.com), [OpenUSD](https://openusd.org), [Three.js](https://threejs.org), [Chart.js](https://www.chartjs.org), [FastAPI](https://fastapi.tiangolo.com)
