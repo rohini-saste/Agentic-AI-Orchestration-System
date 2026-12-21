@@ -7,6 +7,7 @@
 ![NVIDIA NIM](https://img.shields.io/badge/NVIDIA-NIM%20%7C%20Nemotron%20%7C%20OpenUSD-76b900)
 ![Tests](https://img.shields.io/badge/Pytest-7%2F7%20Passing-2ea44f)
 ![License](https://img.shields.io/badge/License-MIT-blue)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7)](https://agentic-ai-orchestration-system.onrender.com/)
 
 <p align="center">
   <img src="docs/screenshots/approval_modal.png" alt="FactoryMind Human-in-the-Loop Approval Gate" width="520" />
@@ -14,6 +15,7 @@
 
 ## Demo & Visuals
 
+- **Live Deployed Dashboard**: [https://agentic-ai-orchestration-system.onrender.com/](https://agentic-ai-orchestration-system.onrender.com/) *(note: free-tier Render instance may take ~30s to wake on first load)*
 - **Demo Scenario Driver**: Run `python scripts/demo_scenario.py` (or click **▶ Run Demo Scenario** in the dashboard) to walk through the end-to-end bearing wear incident, human approval gate, and 3D digital twin update.
 - **Dashboard Screenshot**:
   - Human-in-the-Loop Approval Gate: [docs/screenshots/approval_modal.png](docs/screenshots/approval_modal.png)
